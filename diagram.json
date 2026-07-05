@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -230.1, "left": 157.8, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -102.9, "left": -290.6, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -197.6, "left": -55.38, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 204.8,
+      "left": -325.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "doorServo", "top": -78.8, "left": 307.2, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 240.2, "left": 307.2, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "roomLamp",
+      "top": 92.4,
+      "left": 435.8,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "statusLamp",
+      "top": 370.8,
+      "left": 291.8,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 474.35,
+      "left": 124.8,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled",
+      "top": 323.5,
+      "left": 11.5,
+      "attrs": { "i2cAddress": "0x3C" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarmLed",
+      "top": 370.8,
+      "left": 215,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 445.55,
+      "left": 124.8,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-buzzer", "id": "alarm", "top": -189.6, "left": -151.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "dht:VCC", "esp:3V3", "red", [ "v47.5", "v226.2" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "v264.2" ] ],
+    [ "dht:SDA", "esp:D4", "green", [ "v230.4", "h0.1", "v4.8" ] ],
+    [ "gas1:VCC", "esp:VIN", "red", [ "h86.4", "v215.2" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h364.8", "v215.4" ] ],
+    [ "gas1:AOUT", "esp:D34", "orange", [ "h105.6", "v139.5" ] ],
+    [ "pir:VCC", "esp:3V3", "red", [ "v48", "h182.4", "v216.1" ] ],
+    [ "pir:GND", "esp:GND.1", "black", [ "v28.8", "h220.54", "v225.8" ] ],
+    [ "pir:OUT", "esp:D27", "blue", [ "v9.6", "h-0.14", "v43.6" ] ],
+    [ "ldr:VCC", "esp:3V3", "red", [ "h307.2", "v-62.3" ] ],
+    [ "ldr:GND", "esp:GND.1", "black", [ "h346.8", "v-77" ] ],
+    [ "ldr:AO", "esp:D35", "yellow", [ "h105.6", "v-187.4" ] ],
+    [ "doorServo:V+", "esp:VIN", "red", [ "h-364.8", "v177.8" ] ],
+    [ "doorServo:GND", "esp:GND.2", "black", [ "h-384", "v177.8" ] ],
+    [ "doorServo:PWM", "esp:D18", "purple", [ "h-163.2", "v91.5" ] ],
+    [ "relay:VCC", "esp:VIN", "red", [ "h-384", "v-100.7" ] ],
+    [ "relay:GND", "esp:GND.2", "black", [ "h-393.6", "v-120.2" ] ],
+    [ "relay:IN", "esp:D26", "green", [ "h-326.4", "v-177.6" ] ],
+    [ "esp:VIN", "relay:COM", "red", [ "h-62.6", "v52.7", "h508.8", "v59" ] ],
+    [ "relay:NO", "roomLamp:A", "red", [ "h39.6", "v-126.6" ] ],
+    [ "roomLamp:C", "esp:GND.1", "black", [ "v9.6", "h0.4", "v5" ] ],
+    [ "esp:D32", "r2:1", "green", [ "h-43.4", "v427" ] ],
+    [ "r2:2", "statusLamp:A", "green", [] ],
+    [ "statusLamp:C", "esp:GND.1", "black", [ "h-38", "v-67.2", "h-48", "v-196.6" ] ],
+    [ "oled:3V3", "esp:3V3", "red", [ "v-28.8", "h77.8", "v-148.7" ] ],
+    [ "oled:GND", "esp:GND.1", "black", [ "v-18.7", "h86.6", "v-167.8" ] ],
+    [ "oled:DATA", "esp:D21", "green", [ "v-48", "h67.2", "v-225.1" ] ],
+    [ "oled:CLK", "esp:D22", "blue", [ "v-38.4", "h77.4", "v-263.6" ] ],
+    [ "alarmLed:C", "esp:GND.1", "black", [ "h-18.8", "v-263.8" ] ],
+    [ "alarmLed:A", "r1:2", "green", [ "v0" ] ],
+    [ "r1:1", "esp:D25", "green", [ "h-153.6", "v-359.9" ] ],
+    [ "alarm:1", "esp:D23", "orange", [ "v57.6", "h240", "v72" ] ],
+    [ "alarm:2", "esp:GND.1", "black", [ "v9.6", "h345.2", "v245" ] ]
+  ],
+  "dependencies": {}
+}
